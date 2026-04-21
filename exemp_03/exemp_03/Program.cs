@@ -6,6 +6,8 @@
 //3. O veículo ultrassou o limite? = Qual a diferença entre o limite e velocidade do carro??
 //4. Se a velocidade ultrapassa o limite, multo. Se não, não multo.
 
+
+
 // PLANEJA EVITA RETRABALHO!!!
 
 //  ALGORMITO:
@@ -15,6 +17,7 @@
 //4. SE NÃO, CALCULO A DIFERENÇA E APLICO A MULTA!
 
 using System;
+using System.Data;
 
 namespace exemp_03 {
     public class Program
@@ -23,10 +26,11 @@ namespace exemp_03 {
         {
             // ENTRADA DE DADOS
             Console.WriteLine("\n\tDigite a velocidade do carro: ");
-            double velocidadeCarro = double.Parse(Console.ReadLine());
+            double velocidadeCarro = double.Parse(Console.ReadLine()!);
 
             Console.WriteLine("\n\tDigite o limite da via: ");
-            double limiteVia = double.Parse(Console.ReadLine());
+            double limiteVia = double.Parse(Console.ReadLine()!);
+
 
             // Qual o motivo de Console.ReadLine() está grifado?
             // O compilador está te avisando: "você pode estar passando
@@ -43,15 +47,17 @@ namespace exemp_03 {
 
             // COMO RESOLVER? Tem 3 formas principais, mas a RECOMENDADA (mais profissional) é:
             // a. Permitir NULL e tratar este caso.
-            // string? entrada = Console.ReadLine();
+            // Ex: string? entrada = Console.ReadLine();
+
+            //double? velocidadeCarro = null;
 
             //if (velocidadeCarro != null)
             //{
-            //    int velocidadeCarro = int.Parse(velocidadeCarro);
+            //    velocidadeCarro = double.Parse(Console.ReadLine());
             //}
 
             // b. Você pode usar coalescência nula para garantir (para o compilador) que não será null:
-            // int velocidadeCarro = int.Parse(Console.ReadLine()!);
+            // double velocidadeCarro = double.Parse(Console.ReadLine()!);
 
             //c. Você pode usar TryParse com out para tratar de
             // forma profissional o null, a entrada inválida e o erro de parse (tudo de uma vez).
@@ -59,16 +65,70 @@ namespace exemp_03 {
 
             // E por qual motivo as duas variáveis estão grifadas embaixo também?
             // O compilador tá gritando: "Vc declarou e não usou estas variáveis para nada!". Um uso:
-            //Console.WriteLine("A velocidade é: " + velocidadeCarro);
-            //Console.WriteLine($"O limite da via é: {limiteVia}");
+            
+            // Concatenação (modo velho)!!
+            Console.WriteLine("A velocidade é: " + velocidadeCarro);
 
+            // Interpolação de String (MODERNOOO)!!
+            Console.WriteLine($"O limite da via é: {limiteVia} \n\n");
 
 
             // PROCESSAMENTO
+            //COMPARAR LIMITE COM VELOCIDADE
+            if (velocidadeCarro > limiteVia)
+            {
+                double excessoVelocidade = velocidadeCarro - limiteVia; // Minha Lógica tá aqui!!
 
-
-            //SAÍDA
+                //SAÍDA
+                Console.WriteLine($"MULTADO!! Você passou {excessoVelocidade} KM do limite de velocidade da via!!\n\n");
+            }
+            else {
+                Console.WriteLine($"Sua velocidade foi de: {velocidadeCarro} . Siga com segurança!!\n\n");
+            }
 
         }
     }
 }
+
+
+// AULA DE IF (IMPORTANTE)
+
+//int tempCarga = 0;
+//// Expressão booleana: É uma verificação que SEMPRE RETORNA verdadeiro ou false (true/false).
+//if (tempCarga < 0) {
+//    Console.WriteLine("Carga tá congelada!!!");
+//}
+//else if (tempCarga < 19) {
+//    Console.WriteLine("Carga tá em resfriada!!");
+//}
+//else {
+//    Console.WriteLine("Carga tá aquecida!!");
+//}
+
+
+
+//if (condicao1) {
+//    //código aqui
+//}
+//else if (condicao2) {
+//    //código aqui
+//}
+//else if (condicao3) {
+//    //código aqui
+//}
+//else {
+//    //código aqui
+//}
+
+
+
+
+//// Curto-circuido do if...
+// Se a intenção do deste if era imprimir algo caso idade fosse maior que 36, isso nunca iria acontecer!
+//int idade = 37;
+//if (idade > 0) {
+//    Console.WriteLine("Idade é positiva!!");
+//}
+//else if (idade > 36) {
+//    Console.WriteLine("Você tem pelo menos 37 anos!!");
+//}
